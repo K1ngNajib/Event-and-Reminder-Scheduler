@@ -4,109 +4,25 @@
   <meta charset="UTF-8">
   <title>Event Scheduler Dashboard</title>
   <style>
-    * {
-      margin: 0; padding: 0;
-      box-sizing: border-box;
-      font-family: "Segoe UI", sans-serif;
-    }
-
-    body {
-      display: flex;
-      min-height: 100vh;
-      background: #f5f6fa;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      width: 260px;
-      background: linear-gradient(180deg, #4a6cf7, #3351d1);
-      color: white;
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-    }
-
-    .sidebar h2 {
-      text-align: center;
-      margin-bottom: 40px;
-      letter-spacing: 1px;
-    }
-
-    .nav {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .nav button {
-      background: transparent;
-      border: none;
-      color: white;
-      font-size: 16px;
-      text-align: left;
-      padding: 12px 20px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-
-    .nav button:hover,
-    .nav button.active {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .logout {
-      background: rgba(255, 255, 255, 0.15);
-      border: none;
-      color: white;
-      padding: 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    /* Main Content */
-    .main {
-      flex: 1;
-      padding: 30px;
-      overflow-y: auto;
-      background: #ffffff;
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
-    }
-
-    h1 {
-      color: #333;
-      margin-bottom: 20px;
-    }
-
-    iframe {
-      width: 100%;
-      height: calc(100vh - 100px);
-      border: none;
-      border-radius: 10px;
-      background: #fafafa;
-    }
-
-    /* Header */
-    header {
-      width: 100%;
-      background: white;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      padding: 15px 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    header h3 {
-      color: #4a6cf7;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+    body { display: flex; min-height: 100vh; background: #f8faf8; }
+    .sidebar { width: 260px; background: linear-gradient(180deg, #c62828, #2e7d32); color: white; display: flex; flex-direction: column; padding: 20px; }
+    .sidebar h2 { text-align: center; margin-bottom: 20px; }
+    .nav { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .nav button { background: transparent; border: none; color: white; font-size: 16px; text-align: left; padding: 12px 20px; border-radius: 8px; cursor: pointer; }
+    .nav button:hover,.nav button.active { background: rgba(255, 255, 255, 0.2); }
+    .logout { background: rgba(255, 255, 255, 0.15); border: none; color: white; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .main { flex: 1; padding: 30px; overflow-y: auto; background: #ffffff; box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05); }
+    header { width: 100%; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.05); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    header h3 { color: #2e7d32; }
+    #userInfo { color: #b71c1c; font-weight: 600; }
+    iframe { width: 100%; height: calc(100vh - 130px); border: none; border-radius: 10px; background: #fafafa; }
   </style>
 </head>
 <body>
   <div class="sidebar">
-    <h2>📅 Event Scheduler</h2>
+    <h2>📅 Event Manager</h2>
+    <p id="userInfo"></p>
     <div class="nav">
       <button id="createBtn" class="active">Create Event</button>
       <button id="viewBtn">View Events</button>
@@ -117,37 +33,27 @@
   </div>
 
   <div class="main">
-    <header>
-      <h3 id="pageTitle">Create Event</h3>
-    </header>
+    <header><h3 id="pageTitle">Create Event</h3></header>
     <iframe id="contentFrame" src="addEvents.html"></iframe>
   </div>
 
+  <script src="script.js"></script>
   <script>
     const buttons = document.querySelectorAll(".nav button");
     const frame = document.getElementById("contentFrame");
     const title = document.getElementById("pageTitle");
-
     const pages = {
       createBtn: { src: "addEvents.html", title: "Create Event" },
       viewBtn: { src: "viewEvents.html", title: "View Events" },
       updateBtn: { src: "editEvents.html", title: "Update Event" },
       reminderBtn: { src: "reminders.html", title: "Set Reminders" }
     };
-
-    buttons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        buttons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        frame.src = pages[btn.id].src;
-        title.textContent = pages[btn.id].title;
-      });
-    });
-
-    function logout() {
-      alert("Logged out!");
-      window.location.href = "index.html";
-    }
+    buttons.forEach(btn => btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      frame.src = pages[btn.id].src;
+      title.textContent = pages[btn.id].title;
+    }));
   </script>
 </body>
 </html>
